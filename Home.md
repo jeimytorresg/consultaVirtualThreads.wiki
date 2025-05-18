@@ -1,74 +1,44 @@
-# Hilos Virtuales en Java: Una Nueva Era en la Concurrencia
+# Virtual Threads en Java
 
 ## Introducción
 
 Con la llegada de Java 21, se ha introducido una innovación significativa en la gestión de la concurrencia: los **hilos virtuales**. Esta característica, parte del **Project Loom**, tiene como objetivo simplificar el desarrollo de aplicaciones concurrentes y mejorar la escalabilidad, especialmente en sistemas con operaciones de entrada/salida intensivas.
 
-## Conceptos Fundamentales
+## Arquitectura de Virtual Threads
 
-### Hilos de Plataforma vs. Hilos Virtuales
+Los **hilos virtuales** son hilos gestionados completamente por la JVM y no están directamente mapeados a hilos del sistema operativo. Esto significa que la JVM puede manejar millones de hilos virtuales utilizando solo unos pocos hilos de plataforma (del sistema operativo). Esta arquitectura se basa en los siguientes componentes clave:
 
-* **Hilos de Plataforma (Platform Threads):** Son los hilos tradicionales en Java, cada uno mapeado directamente a un hilo del sistema operativo. Su creación y gestión son costosas en términos de recursos, lo que limita la escalabilidad.([[Medium](https://medium.com/%40waledcoder/java-virtual-threads-revolutionizing-concurrency-in-the-jvm-a1132e473eab?utm_source=chatgpt.com)][4])
+* **Hilos de Plataforma:** Son hilos tradicionales del sistema operativo, que la JVM usa para ejecutar hilos virtuales cuando estos necesitan realizar trabajo.
 
-* **Hilos Virtuales (Virtual Threads):** Introducidos en Java 21, son hilos ligeros gestionados por la JVM. Aunque requieren hilos de plataforma para su ejecución, permiten crear millones de hilos sin un consumo excesivo de recursos. Esto se debe a que su pila de llamadas se almacena en el heap y se gestiona de manera eficiente por la JVM .([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2])
+* **Continuaciones:** Los hilos virtuales utilizan continuaciones para pausar y reanudar su ejecución de manera eficiente. Una continuación es un objeto que encapsula el estado de ejecución de un hilo y permite reanudarlo en el punto donde fue pausado.
 
-### Bloqueo y Escalabilidad
+* **Scheduler de la JVM:** La JVM gestiona un pool de hilos de plataforma y asigna hilos virtuales a estos solo cuando es necesario, permitiendo que un hilo de plataforma pueda ejecutar múltiples hilos virtuales a lo largo del tiempo.
 
-En aplicaciones con operaciones de E/S bloqueantes, los hilos de plataforma pueden quedar inactivos mientras esperan, desperdiciando recursos. Los hilos virtuales, al ser gestionados por la JVM, pueden suspenderse y reanudarse sin bloquear los hilos de plataforma, mejorando significativamente la escalabilidad y eficiencia del sistema .([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2])
+## Beneficios de los Virtual Threads
 
-### Cambios y Extensiones para Crear y Gestionar Hilos Virtuales
+* **Alta Escalabilidad:** Permite manejar millones de hilos sin un consumo excesivo de recursos.
+* **Simplicidad en el Código:** El código concurrente se puede escribir de manera secuencial, facilitando su comprensión.
+* **Optimización Automática:** La JVM gestiona la asignación de hilos de plataforma, optimizando el uso de recursos.
+* **Compatibilidad Retroactiva:** El código basado en hilos tradicionales puede adaptarse fácilmente para usar hilos virtuales.
 
-Java 21 introduce una nueva API para crear hilos virtuales:
+## Limitaciones de los Virtual Threads
 
-```java
-Thread.startVirtualThread(() -> {
-    // Código a ejecutar
-});
-```
-
-Además, se han realizado mejoras en la JVM para gestionar eficientemente estos hilos, incluyendo el uso de **continuaciones** para pausar y reanudar la ejecución de hilos virtuales .([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2])
-
-### Structured Concurrency
-
-La **concurrencia estructurada** es un enfoque que organiza las tareas concurrentes en bloques estructurados, facilitando su gestión y mejorando la legibilidad del código. En Java, esta característica aún está en fase de vista previa, pero promete simplificar la programación concurrente al permitir manejar múltiples tareas como una unidad coherente .([[careers.sky.com](https://careers.sky.com/cz/blog/virtual-threads-in-java-the-future-of-scalability?utm_source=chatgpt.com)][5])
-
-## Análisis de Ventajas y Desventajas
-
-### Ventajas
-
-* **Alta Escalabilidad:** Permite manejar millones de hilos simultáneamente sin un consumo excesivo de recursos.([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2])
-
-* **Simplicidad en el Código:** Facilita escribir código concurrente de manera secuencial, mejorando la legibilidad y mantenibilidad.([[MyTaskPanel Consulting](https://www.mytaskpanel.com/python-o-java-que-lenguaje-es-mas-adecuado-para-tu-proyecto/?utm_source=chatgpt.com)][6])
-
-* **Mejor Utilización de Recursos:** Reduce el tiempo en que los hilos están inactivos, optimizando el uso de la CPU.
-
-### Desventajas
-
-* **Compatibilidad Limitada:** Algunas bibliotecas y frameworks aún no son completamente compatibles con hilos virtuales.
-
-* **No Adecuado para Tareas Intensivas en CPU:** Para operaciones que requieren un uso intensivo de la CPU, los hilos virtuales no ofrecen ventajas significativas y podrían incluso degradar el rendimiento.
+* **Compatibilidad Limitada:** Algunas bibliotecas y frameworks pueden no ser compatibles inicialmente.
+* **No Adecuado para Tareas CPU-Intensivas:** Los hilos virtuales son más efectivos en tareas de entrada/salida.
+* **Overhead de Gestión:** En casos extremos, el overhead de gestión de hilos virtuales podría superar sus beneficios.
 
 ## Escenarios Ideales de Uso
 
-* **Aplicaciones Web y Servidores:** Manejo de múltiples conexiones simultáneas, como en servidores HTTP o proxies.
-
-* **Operaciones de E/S Intensivas:** Acceso a bases de datos, lectura/escritura de archivos o comunicación en red.
-
-* **Sistemas Reactivos:** Donde la capacidad de manejar muchas tareas concurrentes de manera eficiente es crucial.
+* **Aplicaciones Web:** Manejo de múltiples conexiones simultáneas.
+* **Sistemas de Microservicios:** Comunicación concurrente entre servicios.
+* **Tareas de E/S Intensivas:** Como acceso a bases de datos o servicios de red.
 
 ## Comparación con Otros Lenguajes
 
-Otros lenguajes de programación han abordado la concurrencia de manera similar:
+* **Go:** Usa goroutines que son hilos ligeros gestionados por el runtime.
+* **Kotlin:** Emplea coroutines para manejar concurrencia de manera eficiente.
+* **Python:** Usa async/await para concurrencia basada en eventos.
 
-* **Go:** Introduce las **goroutines**, que son hilos ligeros gestionados por el runtime de Go, permitiendo una alta concurrencia con bajo consumo de recursos.([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2])
+## Reflexión sobre el Futuro
 
-* **Kotlin:** Utiliza **coroutines**, que permiten escribir código asíncrono de manera secuencial y eficiente.
-
-* **Python:** Aunque no tiene hilos virtuales, utiliza **asyncio** para manejar operaciones asíncronas de manera eficiente.
-
-## Opinión Personal sobre el Futuro de los Hilos Virtuales
-
-xxx
-
----
-
+opinion
