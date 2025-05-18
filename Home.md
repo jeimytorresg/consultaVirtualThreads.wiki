@@ -2,7 +2,7 @@
 
 ## Introducción
 
-Con la llegada de Java 21, se ha introducido una innovación significativa en la gestión de la concurrencia: los **hilos virtuales**. Esta característica, parte del **Project Loom**, tiene como objetivo simplificar el desarrollo de aplicaciones concurrentes y mejorar la escalabilidad, especialmente en sistemas con operaciones de entrada/salida intensivas.([[paradigmadigital.com](https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/?utm_source=chatgpt.com)][2], [[Belief Driven Design](https://belief-driven-design.com/looking-at-java-21-virtual-threads-bd181/?utm_source=chatgpt.com)][3])
+Con la llegada de Java 21, se ha introducido una innovación significativa en la gestión de la concurrencia: los **hilos virtuales**. Esta característica, parte del **Project Loom**, tiene como objetivo simplificar el desarrollo de aplicaciones concurrentes y mejorar la escalabilidad, especialmente en sistemas con operaciones de entrada/salida intensivas.
 
 ## Conceptos Fundamentales
 
