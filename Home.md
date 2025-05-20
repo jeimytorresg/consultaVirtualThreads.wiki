@@ -41,4 +41,4 @@ Los **hilos virtuales** son hilos gestionados completamente por la JVM y no est√
 
 ## Reflexi√≥n sobre el Futuro
 
-opinion
+Los virtual threads son un cambio de paradigma para Java, porque son muy escalables y no usan recursos excesivamente, y los hacen muy eficientes para realizar tareas. Si bien no resuelven todos los problemas de concurrencia, simplifican enormemente el desarrollo de aplicaciones escalables sin recurrir a modelos reactivos complejos.
