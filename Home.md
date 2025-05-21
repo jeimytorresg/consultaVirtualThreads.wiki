@@ -17,7 +17,6 @@ Los **hilos virtuales** son hilos gestionados completamente por la JVM y no est�
 ## Beneficios de los Virtual Threads
 
 * **Alta Escalabilidad:** Permite manejar millones de hilos sin un consumo excesivo de recursos.
-* **Simplicidad en el Código:** El código concurrente se puede escribir de manera secuencial, facilitando su comprensión.
 * **Optimización Automática:** La JVM gestiona la asignación de hilos de plataforma, optimizando el uso de recursos.
 * **Compatibilidad Retroactiva:** El código basado en hilos tradicionales puede adaptarse fácilmente para usar hilos virtuales.
 
@@ -39,6 +38,6 @@ Los **hilos virtuales** son hilos gestionados completamente por la JVM y no est�
 * **Kotlin:** Emplea coroutines para manejar concurrencia de manera eficiente.
 * **Python:** Usa async/await para concurrencia basada en eventos.
 
-## Reflexión sobre el Futuro
+## Opinión
 
 Los virtual threads son un cambio de paradigma para Java, porque son muy escalables y no usan recursos excesivamente, y los hacen muy eficientes para realizar tareas. Si bien no resuelven todos los problemas de concurrencia, simplifican enormemente el desarrollo de aplicaciones escalables sin recurrir a modelos reactivos complejos.
